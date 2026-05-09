@@ -1,0 +1,12 @@
+# Data files
+dns_stats.csv
+dns_report.html
+locations.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS
+.DS_Store
