@@ -7,7 +7,7 @@ Fast DNS is critical, but rarely measured properly. This tool benchmarks DNS per
 ## Features
 
 - **Asynchronous Testing:** Uses `asyncio` and `dnspython` to test multiple providers in parallel, making it extremely fast.
-- **Historical Tracking:** Saves results to `dns_stats.csv` to monitor performance trends.
+- **Historical Tracking:** Saves results to `dns_stats.csv` with a dedicated **IP** column to monitor performance trends.
 - **Visual Dashboard:** Generates an `dns_report.html` file with interactive charts using Chart.js.
 - **Location Management:** Track performance from different locations (Home, Office, VPN, etc.).
 - **Smart Ranking:** Automatically sorts providers by fastest average latency.
@@ -40,9 +40,16 @@ pip install dnspython
 - Google (8.8.8.8)
 - Quad9 (9.9.9.9)
 - OpenDNS (208.67.222.123)
-- Level3 (4.2.2.1)
-- NextDNS (45.90.28.202)
+- Norton (199.85.126.20)
 - CleanBrowsing (185.228.168.168)
+- Level3 (4.2.2.1)
+- Neustar (156.154.70.3)
+- Comodo (8.26.56.26)
+- NextDNS (45.90.28.202)
+- Gcore (95.85.95.85)
+- Yandex (77.88.8.8)
+- Verisign (64.6.64.6)
+- DNS.WATCH (84.200.69.80)
 - AdGuard (94.140.14.14)
 
 ## License

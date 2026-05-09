@@ -17,9 +17,16 @@ PROVIDERS = {
     "Google": "8.8.8.8",
     "Quad9": "9.9.9.9",
     "OpenDNS": "208.67.222.123",
-    "Level3": "4.2.2.1",
-    "NextDNS": "45.90.28.202",
+    "Norton": "199.85.126.20",
     "CleanBrowsing": "185.228.168.168",
+    "Level3": "4.2.2.1",
+    "Neustar": "156.154.70.3",
+    "Comodo": "8.26.56.26",
+    "NextDNS": "45.90.28.202",
+    "Gcore": "95.85.95.85",
+    "Yandex": "77.88.8.8",
+    "Verisign": "64.6.64.6",
+    "DNS.WATCH": "84.200.69.80",
     "AdGuard": "94.140.14.14",
 }
 
@@ -95,13 +102,25 @@ async def run_tests(location):
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     
     # Save to CSV
-    file_exists = os.path.isfile(CSV_FILE)
+    # If the file exists but has the old header, we might want to reset it or handle it.
+    # For simplicity, if the first line doesn't contain "IP", we'll overwrite it to fix the structure.
+    file_needs_header = True
+    if os.path.isfile(CSV_FILE):
+        with open(CSV_FILE, "r") as f:
+            first_line = f.readline()
+            if "IP" in first_line:
+                file_needs_header = False
+            else:
+                # Old format, let's archive it and start fresh to avoid corruption
+                os.rename(CSV_FILE, f"{CSV_FILE}.old")
+                file_needs_header = True
+
     with open(CSV_FILE, "a", newline='') as f:
         writer = csv.writer(f)
-        if not file_exists:
-            writer.writerow(["Timestamp", "Location", "Provider", "AverageLatency"])
+        if file_needs_header:
+            writer.writerow(["Timestamp", "Location", "Provider", "IP", "AverageLatency"])
         for r in results:
-            writer.writerow([timestamp, location, r['provider'], r['avg']])
+            writer.writerow([timestamp, location, r['provider'], r['ip'], r['avg']])
             
     return results, timestamp
 
@@ -206,10 +225,10 @@ async def main():
         results, timestamp = await run_tests(location)
         
         print(f"\nResults for {location} ({timestamp}):")
-        print(f"{'Provider':<20} {'Avg Latency':<15}")
-        print("-" * 35)
+        print(f"{'Provider':<20} {'IP':<15} {'Avg Latency':<15}")
+        print("-" * 50)
         for r in results:
-            print(f"{r['provider']:<20} {r['avg']:>10} ms")
+            print(f"{r['provider']:<20} {r['ip']:<15} {r['avg']:>10} ms")
             
         generate_html(results, location)
         
